@@ -1,11 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
 import { useVeyaStore } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import { Logo } from "./Logo";
 import { PrimaryButton } from "./ui";
+
+const LANDING_IMAGES = {
+  hero: "/landing/hero-consult.jpg",
+  listen: "/landing/medicines.jpg",
+  doctor: "/landing/doctor-review.jpg",
+  family: "/landing/family-care.jpg",
+} as const;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 36 },
@@ -138,19 +146,26 @@ export function LandingPage() {
         </motion.div>
       </header>
 
-      {/* Hero — brand first, one composition */}
+      {/* Hero — full-bleed care photo + brand composition */}
       <section
         ref={heroRef}
-        className="relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
+        className="relative isolate min-h-[92dvh] overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
       >
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
           className="pointer-events-none absolute inset-0 -z-10"
           aria-hidden
         >
-          <div className="absolute -left-24 top-10 h-[360px] w-[360px] rounded-full bg-[var(--veya-teal-soft)]" />
-          <div className="absolute -right-16 top-0 h-[300px] w-[300px] rounded-full bg-[var(--veya-lavender-mist)]" />
-          <div className="absolute bottom-8 left-[28%] h-[220px] w-[420px] rounded-[55%_45%_40%_60%] bg-[var(--veya-coral-soft)] opacity-80" />
+          <Image
+            src={LANDING_IMAGES.hero}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_30%]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(247,252,250,0.94)_0%,rgba(247,252,250,0.82)_42%,rgba(7,34,29,0.35)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(32,196,178,0.18),transparent_45%)]" />
         </motion.div>
 
         <motion.div
@@ -161,7 +176,7 @@ export function LandingPage() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-[0.78rem] font-bold uppercase tracking-[0.22em] text-veya-teal"
+            className="text-[0.78rem] font-bold uppercase tracking-[0.22em] text-veya-teal-deep"
           >
             Voice-first healthcare for India
           </motion.p>
@@ -188,7 +203,7 @@ export function LandingPage() {
             </PrimaryButton>
             <a
               href="#how"
-              className="inline-flex min-h-[3.4rem] items-center rounded-full border border-[var(--veya-stroke-strong)] bg-white px-6 text-base font-bold text-veya-ink shadow-[var(--veya-shadow)]"
+              className="inline-flex min-h-[3.4rem] items-center rounded-full border border-[var(--veya-stroke-strong)] bg-white/90 px-6 text-base font-bold text-veya-ink shadow-[var(--veya-shadow)] backdrop-blur-sm"
             >
               See how it works
             </a>
@@ -241,28 +256,45 @@ export function LandingPage() {
               {
                 title: "Listen & organise",
                 body: "Capture diagnosis notes, medicines, tests, lifestyle advice, and follow-ups — only what was clearly said.",
+                image: LANDING_IMAGES.listen,
+                alt: "Medicines and care instructions after a clinic visit",
               },
               {
                 title: "Doctor review",
                 body: "Drafts stay marked awaiting approval. Doctors edit, flag uncertainty, then approve or reject.",
+                image: LANDING_IMAGES.doctor,
+                alt: "Doctor reviewing patient care details",
               },
               {
                 title: "Ask by voice",
                 body: "Patients ask naturally. Veya answers only from the approved plan — or tells you to check with your doctor.",
+                image: LANDING_IMAGES.family,
+                alt: "Family supporting a loved one with care at home",
               },
             ].map((item, i) => (
               <Reveal key={item.title}>
                 <motion.article
                   whileHover={{ y: -4 }}
-                  className="h-full rounded-[1.75rem] border border-[var(--veya-stroke)] bg-white p-7 shadow-[var(--veya-shadow)]"
+                  className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[var(--veya-stroke)] bg-white shadow-[var(--veya-shadow)]"
                 >
-                  <p className="text-sm font-bold text-veya-teal">0{i + 1}</p>
-                  <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0A1128]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-veya-muted">
-                    {item.body}
-                  </p>
+                  <div className="relative h-44 w-full overflow-hidden sm:h-48">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <p className="text-sm font-bold text-veya-teal">0{i + 1}</p>
+                    <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0A1128]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-veya-muted">
+                      {item.body}
+                    </p>
+                  </div>
                 </motion.article>
               </Reveal>
             ))}
@@ -327,29 +359,67 @@ export function LandingPage() {
             </div>
           </Reveal>
           <Reveal>
-            <div className="rounded-[2rem] border border-[var(--veya-stroke)] bg-[linear-gradient(160deg,var(--veya-teal-soft),#ffffff)] p-8 shadow-[var(--veya-shadow-lift)] sm:p-10">
-              <p className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-veya-teal">
-                Languages
-              </p>
-              <h3 className="veya-brand mt-3 text-3xl tracking-[-0.03em] text-[#0A1128]">
-                English · தமிழ் · हिन्दी
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-veya-muted">
-                Designed for real Indian speech: mixed languages, softer voices,
-                slower pacing, noisy clinics, and accents that should never be
-                treated as errors.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {["Tamil-English", "Hindi-English", "Indian accents", "Demo mode"].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-veya-teal-deep shadow-[var(--veya-shadow)]"
-                    >
-                      {tag}
+            <div className="overflow-hidden rounded-[2rem] border border-[var(--veya-stroke)] bg-[linear-gradient(160deg,var(--veya-teal-soft),#ffffff)] shadow-[var(--veya-shadow-lift)]">
+              <div
+                aria-hidden
+                className="relative flex h-44 items-end justify-center gap-3 px-6 pt-8 sm:h-52 sm:gap-4"
+              >
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(32,196,178,0.22),transparent_55%)]" />
+                {[
+                  { label: "EN", h: "h-16 sm:h-20", delay: 0 },
+                  { label: "தமிழ்", h: "h-24 sm:h-28", delay: 0.15 },
+                  { label: "हिन्दी", h: "h-20 sm:h-24", delay: 0.3 },
+                ].map((chip) => (
+                  <motion.div
+                    key={chip.label}
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{
+                      duration: 3.2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: chip.delay,
+                    }}
+                    className={`relative z-10 flex ${chip.h} min-w-[4.5rem] flex-col items-center justify-end rounded-2xl bg-white px-3 pb-3 pt-4 shadow-[var(--veya-shadow)] sm:min-w-[5.5rem]`}
+                  >
+                    <div className="mb-2 flex items-end gap-0.5">
+                      {[8, 14, 10, 16, 9].map((bar, i) => (
+                        <span
+                          key={i}
+                          className="w-1 rounded-full bg-veya-teal"
+                          style={{ height: bar }}
+                        />
+                      ))}
+                    </div>
+                    <span className="veya-brand text-sm font-bold text-[#0A1128] sm:text-base">
+                      {chip.label}
                     </span>
-                  ),
-                )}
+                  </motion.div>
+                ))}
+              </div>
+              <div className="px-8 pb-8 sm:px-10 sm:pb-10">
+                <p className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-veya-teal">
+                  Languages
+                </p>
+                <h3 className="veya-brand mt-3 text-3xl tracking-[-0.03em] text-[#0A1128]">
+                  English · தமிழ் · हिन्दी
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-veya-muted">
+                  Designed for real Indian speech: mixed languages, softer voices,
+                  slower pacing, noisy clinics, and accents that should never be
+                  treated as errors.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {["Tamil-English", "Hindi-English", "Indian accents", "Demo mode"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-veya-teal-deep shadow-[var(--veya-shadow)]"
+                      >
+                        {tag}
+                      </span>
+                    ),
+                  )}
+                </div>
               </div>
             </div>
           </Reveal>

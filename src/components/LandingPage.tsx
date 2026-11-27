@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
 import { useVeyaStore } from "@/lib/store";
-import { toast } from "@/lib/toast";
 import { Logo } from "./Logo";
 import { PrimaryButton } from "./ui";
 
@@ -89,11 +88,6 @@ export function LandingPage() {
 
   const start = () => {
     setScreen("onboarding");
-    toast("Welcome to Veya", {
-      detail: "Works fully offline — no database required",
-      tone: "ok",
-      duration: 2800,
-    });
   };
 
   return (

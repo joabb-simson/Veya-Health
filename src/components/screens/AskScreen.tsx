@@ -7,7 +7,6 @@ import { speak, startRecognition, stopSpeaking } from "@/lib/speech";
 import { useVeyaStore } from "@/lib/store";
 import { IconAsk } from "../icons";
 import { Screen } from "../ui";
-import { toast } from "@/lib/toast";
 
 type Turn = { q: string; a: string };
 
@@ -62,21 +61,10 @@ export function AskScreen() {
     setTurns((prev) => [...prev, { q: question, a }]);
     setSpeaking(true);
     speak(a, language, () => setSpeaking(false));
-    toast("Answer ready", {
-      detail: "From your approved care plan only",
-      tone: "ok",
-      duration: 2400,
-    });
   };
 
   const onMic = () => {
-    if (!approved) {
-      toast("Need an approved plan", {
-        detail: "Ask a doctor to approve the draft first",
-        tone: "warn",
-      });
-      return;
-    }
+    if (!approved) return;
     stopSpeaking();
     setListening(true);
     startRecognition({
@@ -227,14 +215,7 @@ export function AskScreen() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   const q = draft.trim();
-                  if (!q) return;
-                  if (!approved) {
-                    toast("Need an approved plan", {
-                      detail: "Ask a doctor to approve the draft first",
-                      tone: "warn",
-                    });
-                    return;
-                  }
+                  if (!q || !approved) return;
                   setDraft("");
                   answer(q);
                 }}

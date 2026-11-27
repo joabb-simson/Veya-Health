@@ -3,7 +3,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { languageLabels, t } from "@/lib/i18n";
 import { useVeyaStore } from "@/lib/store";
-import { toast } from "@/lib/toast";
 import type { Language, Role } from "@/lib/types";
 import { IconCaregiver, IconPatient, IconStethoscope } from "../icons";
 import { LanguagePicker } from "../LanguagePicker";
@@ -92,10 +91,6 @@ export function ProfileScreen() {
       return;
     }
     setRole(pendingRole);
-    toast("Role switched", {
-      detail: `Now using ${pendingRole} workspace`,
-      tone: "ok",
-    });
     setRoleStep(0);
     setPendingRole(null);
   };
@@ -114,18 +109,8 @@ export function ProfileScreen() {
 
   const saveDetails = () => {
     const trimmed = name.trim();
-    if (!trimmed) {
-      toast("Name required", {
-        detail: "Enter a display name for your profile",
-        tone: "warn",
-      });
-      return;
-    }
+    if (!trimmed) return;
     updateProfile({ name: trimmed, language: lang });
-    toast("Profile updated", {
-      detail: "Saved on this device — no account required",
-      tone: "ok",
-    });
   };
 
   return (
@@ -359,17 +344,7 @@ export function ProfileScreen() {
       <SectionLabel>Preferences</SectionLabel>
       <button
         type="button"
-        onClick={() => {
-          const next = !demoPreferred;
-          setDemoPreferred(next);
-          toast(next ? "Demo mode on" : "Live voice on", {
-            detail: next
-              ? "New consults prefer sample visits"
-              : "New consults prefer mic recording",
-            tone: next ? "ok" : "info",
-            duration: 2200,
-          });
-        }}
+        onClick={() => setDemoPreferred(!demoPreferred)}
         className={`flex w-full items-center gap-3 rounded-[1.4rem] border p-3.5 text-left shadow-[var(--veya-shadow)] transition ${
           demoPreferred
             ? "border-[var(--veya-teal)] bg-[linear-gradient(135deg,var(--veya-teal-soft),#ffffff)]"

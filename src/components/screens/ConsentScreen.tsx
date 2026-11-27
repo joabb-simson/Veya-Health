@@ -6,7 +6,6 @@ import { t } from "@/lib/i18n";
 import { useVeyaStore } from "@/lib/store";
 import { IconRecord } from "../dashboard/DashIcons";
 import { GhostButton, PrimaryButton, Screen } from "../ui";
-import { toast } from "@/lib/toast";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -70,22 +69,8 @@ export function ConsentScreen() {
   }, [step]);
 
   const goNext = () => {
-    if (step === 2) {
-      if (!visitDate || !doctorName.trim()) {
-        toast("Details needed", {
-          detail: "Add visit date and doctor name",
-          tone: "warn",
-        });
-        return;
-      }
-    }
-    if (step === 3 && !canStart) {
-      toast("Consent required", {
-        detail: "Confirm patient and doctor consent",
-        tone: "warn",
-      });
-      return;
-    }
+    if (step === 2 && (!visitDate || !doctorName.trim())) return;
+    if (step === 3 && !canStart) return;
     setStep((s) => (s < 4 ? ((s + 1) as Step) : s));
   };
 
@@ -99,18 +84,9 @@ export function ConsentScreen() {
 
   const start = () => {
     if (!canStart) {
-      toast("Consent required", {
-        detail: "Complete consent before starting",
-        tone: "warn",
-      });
       setStep(3);
       return;
     }
-    toast("Visit ready", {
-      detail: `${doctorName} · ${visitDate}${clinic ? ` · ${clinic}` : ""}`,
-      tone: "info",
-      duration: 2600,
-    });
     confirm(demoPreferred ? "demo" : "live", demoPreferred ? demoKey : undefined);
   };
 

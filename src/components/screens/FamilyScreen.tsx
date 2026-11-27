@@ -13,7 +13,6 @@ import {
   Subtle,
   Title,
 } from "../ui";
-import { toast } from "@/lib/toast";
 
 export function FamilyScreen() {
   const language = useVeyaStore((s) => s.user?.language ?? "en");
@@ -27,13 +26,7 @@ export function FamilyScreen() {
   const [openForm, setOpenForm] = useState(false);
 
   const submit = () => {
-    if (!name.trim()) {
-      toast("Name required", {
-        detail: "Enter a caregiver name to share access",
-        tone: "warn",
-      });
-      return;
-    }
+    if (!name.trim()) return;
     addFamily({
       name: name.trim(),
       relation: relation.trim() || "Family",

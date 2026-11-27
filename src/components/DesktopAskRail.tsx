@@ -5,7 +5,6 @@ import { t } from "@/lib/i18n";
 import { speak, startRecognition, stopSpeaking } from "@/lib/speech";
 import { useVeyaStore } from "@/lib/store";
 import { MicButton, Pill } from "./ui";
-import { toast } from "@/lib/toast";
 
 const SUGGESTIONS = [
   "When should I take my medicine?",
@@ -47,19 +46,10 @@ export function DesktopAskRail() {
     }
     setLast({ q: question, a });
     speak(a, language);
-    toast("Veya answered", {
-      detail: a.slice(0, 90) + (a.length > 90 ? "…" : ""),
-      tone: "ok",
-      duration: 2800,
-    });
   };
 
   const onMic = () => {
     if (!approved) {
-      toast("No approved plan yet", {
-        detail: "Switch to Doctor and approve a care plan first",
-        tone: "warn",
-      });
       setScreen("careplan");
       return;
     }

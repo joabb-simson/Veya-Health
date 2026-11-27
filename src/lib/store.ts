@@ -129,6 +129,7 @@ export const useVeyaStore = create<AppState & Actions>()(
       setRole: (role, name = "Guest") => {
         const language = get().user?.language ?? "en";
         const existing = get().user;
+        const firstSignup = !get().onboardingComplete;
         const keepCustomName =
           !!existing?.name &&
           !["Guest", "Lakshmi", "Dr. Meera", "Priya"].includes(existing.name);
@@ -156,19 +157,22 @@ export const useVeyaStore = create<AppState & Actions>()(
           screen: role === "doctor" ? "doctor" : "home",
           ...(seed ?? {}),
         });
-        toast(
-          role === "doctor"
-            ? "Doctor workspace ready"
-            : role === "family"
-              ? "Caregiver view ready"
-              : "Patient home ready",
-          {
-            detail: needsSeed
-              ? "Sample care data loaded — no database needed"
-              : `Signed in as ${user.name}`,
-            tone: "ok",
-          },
-        );
+        if (firstSignup) {
+          toast(
+            role === "doctor"
+              ? "Doctor workspace ready"
+              : role === "family"
+                ? "Caregiver view ready"
+                : "You're all set",
+            {
+              detail: needsSeed
+                ? "Sample care data loaded — explore the demo"
+                : `Signed in as ${user.name}`,
+              tone: "ok",
+              duration: 3200,
+            },
+          );
+        }
       },
 
       updateProfile: (patch) => {
@@ -187,10 +191,6 @@ export const useVeyaStore = create<AppState & Actions>()(
 
       startConsent: () => {
         set({ screen: "consent" });
-        toast("New consultation", {
-          detail: "Step 1 · Tap mic, then add visit details",
-          tone: "info",
-        });
       },
 
       confirmConsentAndRecord: (mode, demoKey) => {
@@ -212,16 +212,6 @@ export const useVeyaStore = create<AppState & Actions>()(
           activeConsultationId: consultation.id,
           screen: "recording",
         }));
-        toast(
-          mode === "demo" ? "Demo consult started" : "Live recording started",
-          {
-            detail:
-              mode === "demo"
-                ? "Building a care plan from the sample visit…"
-                : "Speak clearly — tap Stop when finished",
-            tone: "ok",
-          },
-        );
       },
 
       updateRecordingStatus: (status) => {
@@ -283,10 +273,6 @@ export const useVeyaStore = create<AppState & Actions>()(
           carePlans: [plan, ...s.carePlans.filter((p) => p.consultationId !== consult.id)],
           screen: "careplan",
         }));
-        toast("Care plan drafted", {
-          detail: "Awaiting doctor approval — nothing is confirmed yet",
-          tone: "warn",
-        });
       },
 
       loadDemoConsultation: (demoKey) => {
@@ -312,11 +298,6 @@ export const useVeyaStore = create<AppState & Actions>()(
           ],
           screen: "careplan",
         }));
-        toast("Demo care plan ready", {
-          detail: "Switch to Doctor to approve — then Ask Veya works",
-          tone: "ok",
-          duration: 4200,
-        });
       },
 
       approveCarePlan: (planId) => {
@@ -342,11 +323,6 @@ export const useVeyaStore = create<AppState & Actions>()(
             reminders,
           };
         });
-        toast("Plan approved", {
-          detail: "Reminders updated · Ask Veya can answer from this plan",
-          tone: "ok",
-          duration: 4000,
-        });
       },
 
       rejectCarePlan: (planId, feedback) => {
@@ -357,10 +333,6 @@ export const useVeyaStore = create<AppState & Actions>()(
               : p,
           ),
         }));
-        toast("Plan sent back", {
-          detail: feedback || "Needs correction before approval",
-          tone: "warn",
-        });
       },
 
       updateCarePlan: (planId, patch) => {
@@ -372,19 +344,11 @@ export const useVeyaStore = create<AppState & Actions>()(
       },
 
       toggleReminder: (id) => {
-        const before = get().reminders.find((r) => r.id === id);
         set((s) => ({
           reminders: s.reminders.map((r) =>
             r.id === id ? { ...r, done: !r.done } : r,
           ),
         }));
-        if (before) {
-          toast(before.done ? "Marked as not done" : "Reminder completed", {
-            detail: before.title,
-            tone: before.done ? "info" : "ok",
-            duration: 2200,
-          });
-        }
       },
 
       addFamily: (input) => {
@@ -394,21 +358,12 @@ export const useVeyaStore = create<AppState & Actions>()(
           grantedAt: new Date().toISOString(),
         };
         set((s) => ({ familyAccess: [entry, ...s.familyAccess] }));
-        toast("Family access granted", {
-          detail: `${entry.name} · ${entry.relation}`,
-          tone: "ok",
-        });
       },
 
       revokeFamily: (id) => {
-        const person = get().familyAccess.find((f) => f.id === id);
         set((s) => ({
           familyAccess: s.familyAccess.filter((f) => f.id !== id),
         }));
-        toast("Access revoked", {
-          detail: person ? `${person.name} can no longer view the plan` : undefined,
-          tone: "warn",
-        });
       },
 
       askCarePlan: (question) => {
@@ -422,10 +377,6 @@ export const useVeyaStore = create<AppState & Actions>()(
 
       resetSession: () => {
         set({ ...initial, hydrated: true, screen: "landing" });
-        toast("Session reset", {
-          detail: "Back to landing — demo data cleared",
-          tone: "info",
-        });
       },
 
       getActiveConsultation: () => {

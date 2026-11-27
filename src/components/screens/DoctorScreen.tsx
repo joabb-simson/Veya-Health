@@ -14,7 +14,6 @@ import {
   SectionLabel,
   Subtle,
 } from "../ui";
-import { toast } from "@/lib/toast";
 
 export function DoctorScreen() {
   const language = useVeyaStore((s) => s.user?.language ?? "en");
@@ -48,7 +47,7 @@ export function DoctorScreen() {
     ? consultations.find((c) => c.id === draft.consultationId)
     : null;
 
-  const saveEdits = (announce = false) => {
+  const saveEdits = () => {
     if (!draft || !edit) return;
     update(draft.id, {
       doctorNotes: edit.doctorNotes,
@@ -57,12 +56,6 @@ export function DoctorScreen() {
       lifestyle: edit.lifestyle,
       followUp: edit.followUp,
     });
-    if (announce) {
-      toast("Draft saved", {
-        detail: "Changes stored on this device — still awaiting approval",
-        tone: "info",
-      });
-    }
   };
 
   return (
@@ -218,7 +211,7 @@ export function DoctorScreen() {
               className="veya-input"
               placeholder={t(language, "nextAppointment")}
             />
-            <GhostButton className="w-full" onClick={() => saveEdits(true)}>
+            <GhostButton className="w-full" onClick={() => saveEdits()}>
               {t(language, "saveChanges")}
             </GhostButton>
           </Card>

@@ -304,17 +304,31 @@
     .lang-card p { font-size: 12px; color: var(--muted); line-height: 1.35; }
 
     /* —— 7 Users —— */
-    .users { padding: .6in .85in; height: 100%; display: flex; flex-direction: column; }
-    .users h2 { margin-top: .12in; font-size: 40px; }
+    .users { padding: .55in .85in; height: 100%; display: flex; flex-direction: column; }
+    .users h2 { margin-top: .1in; font-size: 36px; }
+    .users-lead {
+      margin-top: 10px; max-width: 62ch; font-size: 13.5px; line-height: 1.45; color: var(--muted);
+    }
+    .scale-row {
+      margin-top: .18in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .scale-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 12px 14px; box-shadow: var(--shadow);
+    }
+    .scale-card strong {
+      display: block; font-family: Fraunces, serif; font-size: 22px; letter-spacing: -.03em; color: var(--ink);
+    }
+    .scale-card span { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.35; color: var(--muted); }
     .persona-row {
-      margin-top: .28in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      flex: 1; margin-bottom: .45in;
+      margin-top: .2in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      flex: 1; margin-bottom: .4in;
     }
     .persona {
       background: #fff; border: 1px solid var(--line); border-radius: 24px;
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
-    .persona-photo { height: 1.7in; position: relative; background: #d8f5ef; overflow: hidden; }
+    .persona-photo { height: 1.25in; position: relative; background: #d8f5ef; overflow: hidden; }
     .persona-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .persona-body { padding: 16px 18px 18px; flex: 1; }
     .persona-role { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-deep); }
@@ -328,11 +342,11 @@
     }
 
     /* —— 8 Depends —— */
-    .deps { padding: .6in .85in; height: 100%; display: flex; flex-direction: column; }
-    .deps h2 { margin-top: .12in; font-size: 40px; max-width: 16ch; }
+    .deps { padding: .5in .85in; height: 100%; display: flex; flex-direction: column; }
+    .deps h2 { margin-top: .08in; font-size: 34px; max-width: 16ch; }
     .dep-grid {
-      margin-top: .3in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-      flex: 1; margin-bottom: .45in;
+      margin-top: .2in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      flex: 1; margin-bottom: .4in;
     }
     .dep {
       background: #fff; border: 1px solid var(--line); border-radius: 22px;
@@ -776,6 +790,24 @@
       <div>
         <p class="eyebrow">06 · Users & demographics</p>
         <h2 class="display">Built for the people in the room — and at home.</h2>
+        <p class="users-lead">
+          Primary users are older patients, family caregivers, and OPD doctors in India.
+          The reachable market is large even before hospital-wide rollout.
+        </p>
+      </div>
+      <div class="scale-row">
+        <div class="scale-card">
+          <strong>~153M</strong>
+          <span>Indians aged 60+ who often leave visits with oral instructions that fade at home.</span>
+        </div>
+        <div class="scale-card">
+          <strong>1–2 caregivers</strong>
+          <span>Per elderly household — sons, daughters, or spouses who chase dose timing and follow-ups.</span>
+        </div>
+        <div class="scale-card">
+          <strong>Millions of OPDs</strong>
+          <span>Clinic rooms where an 8-minute consult still becomes a forgotten care plan.</span>
+        </div>
       </div>
       <div class="persona-row">
         <article class="persona">
@@ -828,13 +860,17 @@
       <div>
         <p class="eyebrow">07 · What it depends on</p>
         <h2 class="display">Trust rails first. Cloud later.</h2>
+        <p class="users-lead">
+          If a voice tool, AI model, or cloud service gets costly or stops, Veya keeps the core loop:
+          demo / local transcript → doctor gate → reminders. Optional services degrade; the product does not die.
+        </p>
       </div>
       <div class="dep-grid">
-        <article class="dep crit"><span class="tag">Critical</span><h3>Consent + doctor gate</h3><p>No recording without agreement. No live advice without approval. This is the product.</p></article>
-        <article class="dep"><span class="tag">Core</span><h3>Consultation mic</h3><p>Browser Speech API for live capture + spoken Ask. Demo mode covers judging without a mic.</p></article>
-        <article class="dep"><span class="tag">Core</span><h3>Local-first app</h3><p>Next.js PWA with on-device state. Full patient → doctor → Ask journey works offline.</p></article>
-        <article class="dep opt"><span class="tag">Optional</span><h3>Groq LLM</h3><p>Improves extraction / answers when configured. App fails soft without a key.</p></article>
-        <article class="dep opt"><span class="tag">Optional</span><h3>Supabase</h3><p>Schema ready for cloud sync when a team wants shared persistence beyond the device.</p></article>
+        <article class="dep crit"><span class="tag">Critical</span><h3>Consent + doctor gate</h3><p>No recording without agreement. No live advice without approval. This is the product — no vendor lock-in.</p></article>
+        <article class="dep"><span class="tag">Core</span><h3>Consultation mic</h3><p>Browser Speech API for live capture + spoken Ask. If it fails or is blocked, guided demo audio + typed Ask still work.</p></article>
+        <article class="dep"><span class="tag">Core</span><h3>Local-first app</h3><p>Next.js PWA with on-device state. Full patient → doctor → Ask journey works offline with no paid API.</p></article>
+        <article class="dep opt"><span class="tag">Optional</span><h3>Groq LLM</h3><p>Improves extraction / answers when configured. If costly or offline, on-device extraction and plan-grounded fallbacks continue.</p></article>
+        <article class="dep opt"><span class="tag">Optional</span><h3>Supabase</h3><p>Schema ready for cloud sync. If it stops or pricing changes, local persistence still runs the full demo journey.</p></article>
         <article class="dep"><span class="tag">Ship</span><h3>Docker + GitHub</h3><p>Compose on port 3000. Public repo for judges. Vercel-ready for live previews.</p></article>
       </div>
     </div>

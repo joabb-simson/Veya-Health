@@ -51,10 +51,10 @@ Add optional env vars from `.env.example` in the Vercel project settings.
 - [x] Original app code (7000+ lines in `src/`)
 - [x] `.env.example` (no hardcoded secrets)
 - [x] `docker-compose.yml` + `Dockerfile` → port `3000:3000`
-- [ ] Public GitHub repository
-- [ ] YouTube demo ≤ 3 minutes (public or unlisted)
-- [ ] Pitch deck PDF
-- [ ] Live link (optional bonus)
+- [x] Public GitHub repository — https://github.com/joabb-simson/Veya-Health
+- [x] Pitch deck PDF — `pitch/Veya-Pitch-Deck.pdf`
+- [x] Live link (optional bonus) — https://veya-health-ai.vercel.app/
+- [ ] YouTube demo ≤ 3 minutes (public or unlisted) — paste URL in the submission form
 
 ## Supabase (optional, your project only)
 

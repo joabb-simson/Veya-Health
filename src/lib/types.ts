@@ -87,6 +87,7 @@ export type AppState = {
     | "home"
     | "consent"
     | "recording"
+    | "extracting"
     | "careplan"
     | "ask"
     | "reminders"

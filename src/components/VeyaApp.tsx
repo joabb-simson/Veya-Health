@@ -25,6 +25,7 @@ import { RoleScreen } from "./screens/RoleScreen";
 import { HomeScreen } from "./screens/HomeScreen";
 import { ConsentScreen } from "./screens/ConsentScreen";
 import { RecordingScreen } from "./screens/RecordingScreen";
+import { ExtractionScreen } from "./screens/ExtractionScreen";
 import { CarePlanScreen } from "./screens/CarePlanScreen";
 import { AskScreen } from "./screens/AskScreen";
 import { RemindersScreen } from "./screens/RemindersScreen";
@@ -43,6 +44,7 @@ function ScreenRouter({ screen }: { screen: string }) {
         {screen === "home" && <HomeScreen />}
         {screen === "consent" && <ConsentScreen />}
         {screen === "recording" && <RecordingScreen />}
+        {screen === "extracting" && <ExtractionScreen />}
         {screen === "careplan" && <CarePlanScreen />}
         {screen === "ask" && <AskScreen />}
         {screen === "reminders" && <RemindersScreen />}
@@ -112,6 +114,17 @@ export function VeyaApp() {
         <Atmosphere />
         <ToastHost />
         <OnboardingScreen />
+      </>
+    );
+  }
+
+  // Full-bleed extracting page (must not sit in the app sidebar grid)
+  if (screen === "extracting") {
+    return (
+      <>
+        <Atmosphere />
+        <ToastHost />
+        <ExtractionScreen />
       </>
     );
   }

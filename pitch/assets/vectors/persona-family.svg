@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-label="Family caregiver">
+  <rect width="640" height="400" fill="#FFF1DF"/>
+  <circle cx="70" cy="70" r="60" fill="#FFE0B8"/>
+  <circle cx="580" cy="330" r="70" fill="#F8E7DC"/>
+  <!-- elder small -->
+  <circle cx="210" cy="170" r="34" fill="#E8B896"/>
+  <path d="M175 210c8-24 62-24 70 0v70c0 12-10 22-22 22h-26c-12 0-22-10-22-22v-70Z" fill="#0F766E"/>
+  <path d="M185 145c6-28 58-28 64 0-16-12-48-12-64 0Z" fill="#F5F0E8"/>
+  <!-- caregiver -->
+  <circle cx="360" cy="150" r="42" fill="#D7A07E"/>
+  <path d="M318 195c10-32 74-32 84 0v90c0 14-12 26-26 26h-32c-14 0-26-12-26-26v-90Z" fill="#EF7A4C"/>
+  <path d="M330 128c8-34 68-34 76 0-18-14-58-14-76 0Z" fill="#2A1A12"/>
+  <!-- shared link -->
+  <path d="M250 250c40 30 90 30 130 0" stroke="#14B8A6" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <!-- phone reminder -->
+  <rect x="450" y="120" width="120" height="200" rx="22" fill="#07141F"/>
+  <rect x="462" y="140" width="96" height="140" rx="12" fill="#132536"/>
+  <rect x="478" y="160" width="64" height="14" rx="5" fill="#14B8A6"/>
+  <rect x="478" y="190" width="64" height="10" rx="4" fill="#fff" opacity=".25"/>
+  <rect x="478" y="210" width="50" height="10" rx="4" fill="#fff" opacity=".18"/>
+  <circle cx="510" cy="255" r="16" fill="#14B8A6"/>
+  <path d="M510 247v10l6 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <rect x="488" y="295" width="44" height="8" rx="4" fill="#fff" opacity=".2"/>
+</svg>

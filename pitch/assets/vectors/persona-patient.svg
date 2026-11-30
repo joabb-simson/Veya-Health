@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-label="Patient">
+  <rect width="640" height="400" fill="#D8F5EF"/>
+  <circle cx="540" cy="60" r="70" fill="#BFEAE1"/>
+  <circle cx="60" cy="340" r="80" fill="#F3E7DC"/>
+  <!-- chair back -->
+  <rect x="170" y="150" width="170" height="140" rx="28" fill="#0F766E" opacity=".18"/>
+  <!-- body -->
+  <circle cx="255" cy="145" r="48" fill="#E8B896"/>
+  <path d="M205 200c12-36 86-36 100 0v95c0 16-14 28-30 28h-40c-16 0-30-12-30-28v-95Z" fill="#14B8A6"/>
+  <path d="M215 320c6 40 18 55 40 55s34-15 40-55" fill="#0F766E"/>
+  <!-- glasses -->
+  <circle cx="238" cy="145" r="14" stroke="#07141F" stroke-width="4" fill="none"/>
+  <circle cx="272" cy="145" r="14" stroke="#07141F" stroke-width="4" fill="none"/>
+  <path d="M252 145h8" stroke="#07141F" stroke-width="4"/>
+  <!-- hair -->
+  <path d="M210 130c8-40 82-40 90 0-20-18-70-18-90 0Z" fill="#F5F0E8"/>
+  <!-- care card -->
+  <rect x="360" y="120" width="200" height="170" rx="22" fill="#fff" stroke="#07141F" stroke-width="5"/>
+  <rect x="385" y="150" width="90" height="12" rx="4" fill="#14B8A6"/>
+  <rect x="385" y="180" width="150" height="10" rx="4" fill="#D8F5EF"/>
+  <rect x="385" y="205" width="130" height="10" rx="4" fill="#D8F5EF"/>
+  <rect x="385" y="230" width="110" height="10" rx="4" fill="#D8F5EF"/>
+  <circle cx="510" cy="255" r="18" fill="#EF7A4C"/>
+  <path d="M504 255h12M510 249v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

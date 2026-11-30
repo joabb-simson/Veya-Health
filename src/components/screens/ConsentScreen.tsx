@@ -82,12 +82,30 @@ export function ConsentScreen() {
     setStep((s) => (s > 1 ? ((s - 1) as Step) : s));
   };
 
-  const start = () => {
-    if (!canStart) {
-      setStep(3);
+  const [starting, setStarting] = useState(false);
+
+  const start = async () => {
+    if (!canStart || starting) {
+      if (!canStart) setStep(3);
       return;
     }
-    confirm(demoPreferred ? "demo" : "live", demoPreferred ? demoKey : undefined);
+    setStarting(true);
+    try {
+      if (demoPreferred) {
+        const src =
+          demoConsultations.find((d) => d.key === demoKey)?.audioSrc ??
+          "/audio/en-fever-consult.mp3";
+        const { startDemoVisitAudio } = await import("@/lib/demoVisitAudio");
+        // Must start inside this click so the clinic audio is audible
+        await startDemoVisitAudio(src);
+      }
+      confirm(demoPreferred ? "demo" : "live", demoPreferred ? demoKey : undefined);
+    } catch {
+      // Still enter recording — screen will retry / use timed fallback
+      confirm(demoPreferred ? "demo" : "live", demoPreferred ? demoKey : undefined);
+    } finally {
+      setStarting(false);
+    }
   };
 
   return (
@@ -327,8 +345,12 @@ export function ConsentScreen() {
         {step < 4 ? (
           <PrimaryButton onClick={goNext}>Continue</PrimaryButton>
         ) : (
-          <PrimaryButton onClick={start}>
-            {demoPreferred ? "Start demo" : "Start recording"}
+          <PrimaryButton onClick={() => void start()} disabled={starting}>
+            {starting
+              ? "Starting…"
+              : demoPreferred
+                ? "Start visit"
+                : "Start recording"}
           </PrimaryButton>
         )}
       </div>

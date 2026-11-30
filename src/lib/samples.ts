@@ -8,6 +8,8 @@ export type DemoConsultation = {
   key: string;
   titleKey: "demoEnglish" | "demoTamil";
   languageHint: string;
+  /** Optional clinic-visit audio played during the guided recording experience */
+  audioSrc?: string;
   segments: Omit<TranscriptSegment, "id">[];
   carePlan: {
     doctorNotes: string;
@@ -23,6 +25,7 @@ export const demoConsultations: DemoConsultation[] = [
     key: "en-fever",
     titleKey: "demoEnglish",
     languageHint: "English",
+    audioSrc: "/audio/en-fever-consult.mp3",
     segments: [
       {
         speaker: "doctor",
@@ -31,29 +34,34 @@ export const demoConsultations: DemoConsultation[] = [
       },
       {
         speaker: "patient",
-        text: "Yes doctor, and I feel weak.",
-        timestamp: 4000,
+        text: "Yes doctor, and I feel quite weak.",
+        timestamp: 4420,
       },
       {
         speaker: "doctor",
         text: "This looks like a viral fever. Take Paracetamol 500 mg twice a day after food for five days.",
-        timestamp: 7000,
+        timestamp: 7350,
       },
       {
         speaker: "doctor",
         text: "Also take ORS if you feel dehydrated. Drink warm fluids and rest well.",
-        timestamp: 16000,
+        timestamp: 14200,
       },
       {
         speaker: "doctor",
         text: "If fever continues after three days, please do a CBC blood test. Come back for follow-up in five days.",
-        timestamp: 24000,
-        uncertain: false,
+        timestamp: 19280,
+        uncertain: true,
       },
       {
         speaker: "patient",
-        text: "Thank you doctor.",
-        timestamp: 32000,
+        text: "Thank you doctor. Can my daughter also get the reminders?",
+        timestamp: 26410,
+      },
+      {
+        speaker: "doctor",
+        text: "Yes. Once I approve the care plan, you can share it with her safely.",
+        timestamp: 30430,
       },
     ],
     carePlan: {

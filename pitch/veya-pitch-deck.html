@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Veya — Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #07141f;
+      --ink2: #132536;
+      --muted: #5a6b76;
+      --teal: #14b8a6;
+      --teal-deep: #0f766e;
+      --teal-soft: #d8f5ef;
+      --coral: #ef7a4c;
+      --sand: #f3ebe1;
+      --paper: #f6faf8;
+      --white: #fff;
+      --line: rgba(7,20,31,.08);
+      --shadow: 0 22px 50px rgba(7,20,31,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #07141f;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    @page { size: 13.333in 7.5in; margin: 0; }
+    .slide {
+      width: 13.333in; height: 7.5in;
+      position: relative; overflow: hidden;
+      page-break-after: always; break-after: page;
+      background: var(--paper);
+    }
+    .slide:last-child { page-break-after: auto; }
+    .display {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700; letter-spacing: -.035em; line-height: .98;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--teal-deep);
+    }
+    .muted { color: var(--muted); }
+    .foot {
+      position: absolute; left: .8in; bottom: .38in;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; color: var(--muted);
+    }
+    .foot img { height: 16px; }
+    .num {
+      position: absolute; right: .8in; bottom: .38in;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+
+    /* Mic SVG helper */
+    .mic-orb {
+      width: 118px; height: 118px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2dd4bf, #0f766e 70%);
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 10px rgba(20,184,166,.18), 0 0 0 22px rgba(20,184,166,.08), 0 18px 40px rgba(15,118,110,.35);
+      position: relative;
+    }
+    .mic-orb svg { width: 42px; height: 42px; color: white; }
+    .pulse-ring {
+      position: absolute; inset: -18px; border-radius: 50%;
+      border: 2px dashed rgba(20,184,166,.45);
+    }
+
+    /* —— 1 Cover —— */
+    .cover {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(20,184,166,.35), transparent 35%),
+        radial-gradient(circle at 10% 90%, rgba(239,122,76,.18), transparent 30%),
+        linear-gradient(125deg, #041018 0%, #07141f 45%, #0b2f2c 100%);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      padding: .7in .8in;
+      gap: .45in;
+    }
+    .cover .eyebrow { color: #5eead4; }
+    .cover h1 { margin-top: .28in; font-size: 64px; max-width: 11ch; color: #fff; }
+    .cover .sub {
+      margin-top: .22in; font-size: 18px; line-height: 1.5;
+      color: rgba(255,255,255,.72); max-width: 34ch;
+    }
+    .cover-links {
+      margin-top: .42in; display: flex; flex-direction: column; gap: 10px;
+    }
+    .link-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      align-self: flex-start;
+      padding: 12px 16px; border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 13px; font-weight: 600;
+    }
+    .link-pill b { color: #5eead4; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .cover-stage {
+      align-self: center; justify-self: center;
+      width: 100%; max-width: 5.4in;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 32px; padding: 28px;
+      position: relative;
+    }
+    .phone {
+      background: #0b1620; border-radius: 28px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,.35);
+    }
+    .phone-top {
+      padding: 18px 18px 8px; display: flex; justify-content: space-between; align-items: center;
+      color: rgba(255,255,255,.55); font-size: 11px; font-weight: 700;
+    }
+    .phone-body { padding: 8px 18px 22px; text-align: center; }
+    .phone-body h3 {
+      font-family: Fraunces, serif; font-size: 22px; color: #fff;
+      margin: 14px 0 6px; letter-spacing: -.03em;
+    }
+    .phone-body p { font-size: 12px; color: rgba(255,255,255,.55); margin-bottom: 18px; }
+    .live-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(239,68,68,.15); color: #fca5a5;
+      border-radius: 999px; padding: 6px 10px; font-size: 10px; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .live-chip i { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; display: inline-block; }
+    .transcript-mini {
+      text-align: left; background: rgba(255,255,255,.04);
+      border-radius: 16px; padding: 12px; margin-top: 16px;
+    }
+    .transcript-mini .line {
+      font-size: 11px; color: rgba(255,255,255,.7); line-height: 1.4;
+      padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .transcript-mini .line:last-child { border-bottom: 0; }
+    .transcript-mini .who { color: #5eead4; font-weight: 700; margin-right: 6px; }
+
+    /* —— 2 Problem —— */
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr; height: 100%;
+    }
+    .split-copy { padding: .75in .7in .7in .85in; display: flex; flex-direction: column; justify-content: center; }
+    .split-copy h2 { margin-top: .16in; font-size: 46px; max-width: 11ch; }
+    .split-copy .lead { margin-top: .2in; font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 34ch; }
+    .split-visual {
+      position: relative; margin: .45in .55in .45in 0; border-radius: 28px; overflow: hidden;
+    }
+    .split-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .vector-frame {
+      width: 100%; height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+    .sticky-note {
+      position: absolute; right: 22px; bottom: 22px;
+      width: 230px; background: #fff8e8; border-radius: 18px;
+      padding: 16px; box-shadow: var(--shadow); transform: rotate(-2deg);
+    }
+    .sticky-note strong { display: block; font-size: 13px; margin-bottom: 6px; }
+    .sticky-note span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    /* —— 3 Big idea —— */
+    .idea {
+      padding: .65in .85in; height: 100%;
+      display: flex; flex-direction: column;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(20,184,166,.12), transparent 35%),
+        var(--paper);
+    }
+    .idea h2 { margin-top: .14in; font-size: 48px; max-width: 18ch; }
+    .idea-flow {
+      margin-top: auto; margin-bottom: .55in;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      position: relative;
+    }
+    .idea-flow::before {
+      content: ""; position: absolute; top: 48px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, var(--teal), #3b82f6, var(--coral), var(--teal-deep));
+      opacity: .4;
+    }
+    .idea-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      padding: 20px 18px 22px; min-height: 3.35in; box-shadow: var(--shadow);
+      position: relative;
+    }
+    .idea-ico {
+      width: 56px; height: 56px; border-radius: 18px;
+      display: grid; place-items: center; margin-bottom: 18px;
+      background: var(--teal-soft); color: var(--teal-deep);
+    }
+    .idea-card h3 { font-family: Fraunces, serif; font-size: 22px; letter-spacing: -.03em; margin-bottom: 8px; }
+    .idea-card p { font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+    /* —— 4 Record slide —— */
+    .record {
+      display: grid; grid-template-columns: 1.05fr .95fr; height: 100%;
+      background: linear-gradient(160deg, #07141f 0%, #0b2430 55%, #12352f 100%);
+      color: #fff;
+    }
+    .record .eyebrow { color: #5eead4; }
+    .record-copy { padding: .75in .55in .7in .85in; display: flex; flex-direction: column; justify-content: center; }
+    .record-copy h2 { margin-top: .16in; font-size: 44px; max-width: 12ch; color: #fff; }
+    .record-copy .lead { margin-top: .18in; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.68); max-width: 34ch; }
+    .record-points { margin-top: .32in; display: flex; flex-direction: column; gap: 12px; }
+    .record-points li {
+      list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 12px;
+      font-size: 14px; font-weight: 600; line-height: 1.35; color: rgba(255,255,255,.9);
+    }
+    .record-points b {
+      width: 28px; height: 28px; border-radius: 10px; background: rgba(94,234,212,.15);
+      color: #5eead4; display: grid; place-items: center; font-size: 12px;
+    }
+    .record-panel {
+      margin: .5in .65in .5in .2in;
+      border-radius: 28px; overflow: hidden; position: relative;
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 24px 50px rgba(0,0,0,.28);
+    }
+    .record-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .record-caption {
+      position: absolute; left: 16px; right: 16px; bottom: 16px;
+      background: rgba(7,20,31,.88); border-radius: 16px; padding: 14px 16px;
+      border: 1px solid rgba(94,234,212,.25);
+    }
+    .record-caption strong { display: block; font-size: 13px; color: #5eead4; margin-bottom: 4px; }
+    .record-caption span { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.75); }
+
+    /* —— 5 After visit —— */
+    .after { padding: .65in .85in; height: 100%; display: flex; flex-direction: column; }
+    .after h2 { margin-top: .14in; font-size: 42px; max-width: 16ch; }
+    .after-grid {
+      margin-top: .35in; display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px;
+      flex: 1; margin-bottom: .5in;
+    }
+    .plan-card, .remind-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 26px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .plan-card h3, .remind-card h3 {
+      font-family: Fraunces, serif; font-size: 24px; letter-spacing: -.03em; margin: 8px 0 14px;
+    }
+    .plan-rows { display: flex; flex-direction: column; gap: 10px; }
+    .plan-row {
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      background: #f3f8f6; border-radius: 14px; padding: 12px 14px;
+    }
+    .plan-row strong { font-size: 13px; }
+    .plan-row span { font-size: 12px; color: var(--muted); }
+    .badge {
+      font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 8px; border-radius: 999px;
+    }
+    .badge.warn { background: #fff1df; color: #9a5b12; }
+    .badge.ok { background: #d8f5ef; color: #0f766e; }
+    .remind-list { display: flex; flex-direction: column; gap: 10px; }
+    .remind-item {
+      display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center;
+      padding: 12px; border-radius: 14px; background: #f7faf8; border: 1px solid var(--line);
+    }
+    .remind-item .clock {
+      width: 36px; height: 36px; border-radius: 12px; background: var(--teal-soft);
+      display: grid; place-items: center; color: var(--teal-deep); font-weight: 800; font-size: 11px;
+    }
+    .remind-item strong { display: block; font-size: 13px; }
+    .remind-item span { font-size: 11px; color: var(--muted); }
+    .remind-item em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--teal-deep); }
+
+    /* —— 6 Ask / languages —— */
+    .ask {
+      display: grid; grid-template-columns: .9fr 1.1fr; height: 100%;
+    }
+    .ask-visual {
+      margin: .45in 0 .45in .55in; border-radius: 28px; overflow: hidden; position: relative;
+    }
+    .ask-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .ask-visual .overlay-card {
+      position: absolute; left: 18px; right: 18px; bottom: 18px;
+      background: rgba(255,255,255,.95); border-radius: 18px; padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .ask-visual .overlay-card strong { display: block; font-size: 13px; }
+    .ask-visual .overlay-card span { font-size: 12px; color: var(--muted); }
+    .ask-copy { padding: .7in .85in .7in .55in; display: flex; flex-direction: column; justify-content: center; }
+    .ask-copy h2 { margin-top: .14in; font-size: 42px; max-width: 13ch; }
+    .ask-copy .lead { margin-top: .18in; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 36ch; }
+    .lang-grid { margin-top: .3in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .lang-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .lang-card .mark {
+      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 800; margin-bottom: 10px; background: var(--teal-soft); color: var(--teal-deep);
+    }
+    .lang-card h3 { font-size: 16px; margin-bottom: 4px; }
+    .lang-card p { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* —— 7 Users —— */
+    .users { padding: .6in .85in; height: 100%; display: flex; flex-direction: column; }
+    .users h2 { margin-top: .12in; font-size: 40px; }
+    .persona-row {
+      margin-top: .28in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      flex: 1; margin-bottom: .45in;
+    }
+    .persona {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .persona-photo { height: 1.7in; position: relative; background: #d8f5ef; overflow: hidden; }
+    .persona-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .persona-body { padding: 16px 18px 18px; flex: 1; }
+    .persona-role { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-deep); }
+    .persona h3 { font-family: Fraunces, serif; font-size: 24px; margin-top: 4px; letter-spacing: -.03em; }
+    .persona p { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+    .persona ul { margin-top: 12px; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .persona li { font-size: 12px; font-weight: 600; padding-left: 12px; position: relative; }
+    .persona li::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--teal);
+      position: absolute; left: 0; top: 6px;
+    }
+
+    /* —— 8 Depends —— */
+    .deps { padding: .6in .85in; height: 100%; display: flex; flex-direction: column; }
+    .deps h2 { margin-top: .12in; font-size: 40px; max-width: 16ch; }
+    .dep-grid {
+      margin-top: .3in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      flex: 1; margin-bottom: .45in;
+    }
+    .dep {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .dep .tag {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; padding: 5px 8px; border-radius: 999px; margin-bottom: 12px;
+      background: var(--teal-soft); color: var(--teal-deep);
+    }
+    .dep.crit .tag { background: #ffe8df; color: #9a3412; }
+    .dep.opt .tag { background: #e8eef8; color: #1e3a8a; }
+    .dep h3 { font-family: Fraunces, serif; font-size: 20px; letter-spacing: -.03em; margin-bottom: 6px; }
+    .dep p { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+    /* —— 9 Launch + access —— */
+    .launch { padding: .55in .8in; height: 100%; display: grid; grid-template-columns: 1.15fr .85fr; gap: .35in; }
+    .launch h2 { margin-top: .1in; font-size: 38px; max-width: 12ch; }
+    .phases { margin-top: .28in; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .phase {
+      border-radius: 20px; padding: 16px; background: #fff; border: 1px solid var(--line);
+      min-height: 1.7in;
+    }
+    .phase.dark { background: linear-gradient(150deg, #07141f, #12352f); color: #fff; border: 0; }
+    .phase .when { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-deep); margin-bottom: 8px; }
+    .phase.dark .when { color: #5eead4; }
+    .phase h3 { font-family: Fraunces, serif; font-size: 18px; margin-bottom: 8px; letter-spacing: -.02em; }
+    .phase ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .phase li { font-size: 12px; line-height: 1.35; padding-left: 11px; position: relative; color: var(--muted); }
+    .phase.dark li { color: rgba(255,255,255,.72); }
+    .phase li::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--teal);
+      position: absolute; left: 0; top: 6px;
+    }
+    .phase.dark li::before { background: #5eead4; }
+    .access {
+      background: linear-gradient(160deg, #07141f, #0f2f2c);
+      color: #fff; border-radius: 28px; padding: 26px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .access .eyebrow { color: #5eead4; }
+    .access h3 { font-family: Fraunces, serif; font-size: 28px; letter-spacing: -.03em; margin-top: 10px; color: #fff; }
+    .access p { margin-top: 10px; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.68); }
+    .access-links { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .access-link {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .access-link small {
+      display: block; font-size: 10px; font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase; color: #5eead4; margin-bottom: 4px;
+    }
+    .access-link strong { font-size: 13px; word-break: break-all; }
+    .access-note {
+      margin-top: 14px; font-size: 11px; color: rgba(255,255,255,.5); line-height: 1.4;
+    }
+
+    /* —— 10 Close (absolute layout = print-safe full page fill) —— */
+    .close {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(20,184,166,.3), transparent 34%),
+        radial-gradient(circle at 10% 82%, rgba(239,122,76,.14), transparent 28%),
+        linear-gradient(135deg, #041018 0%, #07141f 52%, #0d2f2b 100%);
+      color: #fff;
+      position: relative;
+    }
+    .close .eyebrow { color: #5eead4; }
+    .close-top {
+      position: absolute;
+      top: .48in;
+      left: .75in;
+      right: .75in;
+      height: .4in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .close-top img {
+      height: 28px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: .95;
+    }
+    .close-grid {
+      position: absolute;
+      top: .95in;
+      left: .75in;
+      right: .75in;
+      bottom: .68in;
+      display: grid;
+      grid-template-columns: 6.4in 4.7in;
+      column-gap: .4in;
+    }
+    .close-copy {
+      position: relative;
+      height: 100%;
+    }
+    .close-copy h2 {
+      font-size: 48px;
+      max-width: 11ch;
+      color: #fff;
+      line-height: .96;
+    }
+    .close-copy .lead {
+      margin-top: .18in;
+      font-size: 15px;
+      line-height: 1.45;
+      color: rgba(255,255,255,.7);
+      max-width: 36ch;
+    }
+    .close-promises {
+      margin-top: .32in;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .close-promises span {
+      border-radius: 999px;
+      border: 1px solid rgba(94,234,212,.28);
+      background: rgba(20,184,166,.12);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5eead4;
+    }
+    .close-journey {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 2.7in;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+    .close-step {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-sizing: border-box;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .close-step b {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #5eead4;
+      margin-bottom: 10px;
+    }
+    .close-step span {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: rgba(255,255,255,.94);
+    }
+    .close-aside {
+      position: relative;
+      height: 100%;
+    }
+    .close-visual {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 1.05in;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .close-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .close-links {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: .9in;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .close-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      padding: 0 14px;
+      height: .9in;
+    }
+    .close-link small {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #5eead4;
+    }
+    .close-link strong {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,.9);
+      line-height: 1.3;
+      word-break: break-all;
+    }
+    .close-bottom {
+      position: absolute;
+      left: .75in;
+      right: .75in;
+      bottom: .28in;
+      height: .4in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: .08in;
+      box-sizing: border-box;
+    }
+    .close-bottom .tagline {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,.5);
+    }
+    .close-bottom .langs {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,.72);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1 Cover -->
+  <section class="slide cover">
+    <div>
+      <img src="assets/veya-logo.png" alt="Veya" style="height:34px;filter:brightness(0) invert(1);opacity:.95" />
+      <p class="eyebrow" style="margin-top:.5in">Pitch deck · Voice-first care for India</p>
+      <h1 class="display">One mic in the clinic. A care plan that follows home.</h1>
+      <p class="sub">Veya records the consultation with consent, turns it into a doctor-approved plan, then reminds and answers in English, Tamil, and Hindi.</p>
+      <div class="cover-links">
+        <div class="link-pill"><b>Live</b> veya-health-ai.vercel.app</div>
+        <div class="link-pill"><b>Repo</b> github.com/joabb-simson/Veya-Health</div>
+      </div>
+    </div>
+    <div class="cover-stage">
+      <div class="phone">
+        <div class="phone-top"><span>VEYA · LIVE CONSULT</span><span>EN</span></div>
+        <div class="phone-body">
+          <div class="live-chip"><i></i> Recording</div>
+          <div style="display:flex;justify-content:center">
+            <div class="mic-orb">
+              <div class="pulse-ring"></div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>
+            </div>
+          </div>
+          <h3>Listening to the visit</h3>
+          <p>Full consultation → live transcript</p>
+          <div class="transcript-mini">
+            <div class="line"><span class="who">Dr</span> Take Metformin 500mg after breakfast…</div>
+            <div class="line"><span class="who">Pt</span> Should I stop if I feel dizzy?</div>
+            <div class="line"><span class="who">Dr</span> Call the clinic — don’t change dose yourself.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Problem -->
+  <section class="slide">
+    <div class="split">
+      <div class="split-copy">
+        <p class="eyebrow">01 · The problem</p>
+        <h2 class="display">The visit is clear. Home is not.</h2>
+        <p class="lead">
+          Doctors speak carefully for eight minutes. Patients forget half of it by the pharmacy.
+          Handwritten notes blur. Families argue about timing. Chatbots invent dosages.
+        </p>
+        <p class="lead" style="margin-top:.18in">
+          India needs a system that <em>keeps what was said</em> — not a system that guesses medicine.
+        </p>
+      </div>
+      <div class="split-visual">
+        <img class="vector-frame" src="assets/ai/problem.jpg" alt="" />
+        <div class="sticky-note">
+          <strong>What gets lost</strong>
+          <span>Dose timing · test names · “come back in 2 weeks” · lifestyle warnings said once in the room</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><img src="assets/veya-mark.png" alt="" /> Veya Health</div>
+    <div class="num">02</div>
+  </section>
+
+  <!-- 3 Big idea -->
+  <section class="slide">
+    <div class="idea">
+      <div>
+        <p class="eyebrow">02 · The idea</p>
+        <h2 class="display">Record the consultation. Approve the plan. Live with the reminders.</h2>
+      </div>
+      <div class="idea-flow">
+        <article class="idea-card">
+          <div class="idea-ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>
+          </div>
+          <h3>Mic captures the visit</h3>
+          <p>With patient + doctor consent, Veya records the whole consultation — not a summary the patient types later.</p>
+        </article>
+        <article class="idea-card">
+          <div class="idea-ico" style="background:#e8eef8;color:#1e3a8a">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+          </div>
+          <h3>Live transcript</h3>
+          <p>Speech becomes a readable transcript. Uncertain words are flagged — never silently “fixed” into fake medicines.</p>
+        </article>
+        <article class="idea-card">
+          <div class="idea-ico" style="background:#fff1df;color:#9a5b12">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z"/></svg>
+          </div>
+          <h3>Doctor gate</h3>
+          <p>Draft care plans stay locked until a doctor reviews, edits, and approves. No advice goes live early.</p>
+        </article>
+        <article class="idea-card">
+          <div class="idea-ico" style="background:#ffe8df;color:#9a3412">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Reminders + Ask</h3>
+          <p>Home gets medicine / test / follow-up reminders — and voice answers only from the approved plan.</p>
+        </article>
+      </div>
+    </div>
+    <div class="num">03</div>
+  </section>
+
+  <!-- 4 Recording deep dive -->
+  <section class="slide">
+    <div class="record">
+      <div class="record-copy">
+        <p class="eyebrow">03 · Consultation mic</p>
+        <h2 class="display">The whole room becomes a transcript.</h2>
+        <p class="lead">
+          Veya is not a notes app. It listens through the visit, shows the live transcript,
+          and structures medicines, tests, lifestyle advice, and follow-ups from what was actually said.
+        </p>
+        <ul class="record-points">
+          <li><b>1</b><span>Consent first — patient and doctor must agree before the mic opens</span></li>
+          <li><b>2</b><span>Live or demo mode — full offline demo path for judging</span></li>
+          <li><b>3</b><span>Uncertainty flagged — unclear dosages never get invented</span></li>
+          <li><b>4</b><span>Original transcript kept for doctor review</span></li>
+        </ul>
+      </div>
+      <div class="record-panel">
+        <img src="assets/ai/mic-consult.jpg" alt="Consultation microphone capturing the visit" />
+        <div class="record-caption">
+          <strong>Consultation mic · live transcript</strong>
+          <span>The whole visit is captured with consent — uncertain words stay flagged for the doctor.</span>
+        </div>
+      </div>
+    </div>
+    <div class="num" style="color:rgba(255,255,255,.45)">04</div>
+  </section>
+
+  <!-- 5 Care plan + reminders -->
+  <section class="slide">
+    <div class="after">
+      <div>
+        <p class="eyebrow">04 · After the visit</p>
+        <h2 class="display">From transcript → approved plan → reminders that fire.</h2>
+      </div>
+      <div class="after-grid">
+        <article class="plan-card">
+          <span class="badge warn">Awaiting doctor approval</span>
+          <h3>Structured care plan</h3>
+          <div class="plan-rows">
+            <div class="plan-row"><div><strong>Metformin 500 mg</strong><br /><span>After breakfast & dinner</span></div><span class="badge ok">Medicine</span></div>
+            <div class="plan-row"><div><strong>Fasting blood sugar</strong><br /><span>Retest in 14 days</span></div><span class="badge ok">Test</span></div>
+            <div class="plan-row"><div><strong>Walk 20 minutes</strong><br /><span>After evening meal</span></div><span class="badge ok">Lifestyle</span></div>
+            <div class="plan-row"><div><strong>Follow-up</strong><br /><span>Clinic · 2 weeks</span></div><span class="badge ok">Visit</span></div>
+          </div>
+        </article>
+        <article class="remind-card">
+          <span class="badge ok">Home rhythm</span>
+          <h3>Reminders</h3>
+          <div class="remind-list">
+            <div class="remind-item"><div class="clock">8a</div><div><strong>Morning Metformin</strong><span>After breakfast</span></div><em>Today</em></div>
+            <div class="remind-item"><div class="clock">8p</div><div><strong>Evening Metformin</strong><span>With food</span></div><em>Today</em></div>
+            <div class="remind-item"><div class="clock">14d</div><div><strong>Sugar retest</strong><span>Bring report to clinic</span></div><em>Soon</em></div>
+            <div class="remind-item"><div class="clock">Fam</div><div><strong>Shared with Priya</strong><span>Revocable family access</span></div><em>On</em></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="foot"><img src="assets/veya-mark.png" alt="" /> Nothing is “confirmed guidance” until a doctor approves</div>
+    <div class="num">05</div>
+  </section>
+
+  <!-- 6 Ask -->
+  <section class="slide">
+    <div class="ask">
+      <div class="ask-visual">
+        <img class="vector-frame" src="assets/ai/ask-voice.jpg" alt="" />
+        <div class="overlay-card">
+          <strong>“When should I take my medicine?”</strong>
+          <span>Answered from the approved plan only — in the patient’s language.</span>
+        </div>
+      </div>
+      <div class="ask-copy">
+        <p class="eyebrow">05 · Ask Veya</p>
+        <h2 class="display">Voice answers. Zero invented care.</h2>
+        <p class="lead">
+          After approval, patients and families ask naturally. Veya answers from the plan —
+          or says it cannot confirm and sends them back to the doctor.
+        </p>
+        <div class="lang-grid">
+          <div class="lang-card"><div class="mark">A</div><h3>English</h3><p>Clear large-type answers for elderly users.</p></div>
+          <div class="lang-card"><div class="mark" style="background:#fff1df;color:#9a5b12">த</div><h3>தமிழ்</h3><p>Tamil + Tamil-English code-switching.</p></div>
+          <div class="lang-card"><div class="mark" style="background:#e8eef8;color:#1e3a8a">ह</div><h3>हिन्दी</h3><p>Hindi + Hindi-English household speech.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="num">06</div>
+  </section>
+
+  <!-- 7 Users / demographics -->
+  <section class="slide">
+    <div class="users">
+      <div>
+        <p class="eyebrow">06 · Users & demographics</p>
+        <h2 class="display">Built for the people in the room — and at home.</h2>
+      </div>
+      <div class="persona-row">
+        <article class="persona">
+          <div class="persona-photo"><img src="assets/ai/patient.jpg" alt="Patient" /></div>
+          <div class="persona-body">
+            <p class="persona-role">Primary · Age 55+</p>
+            <h3>Patient</h3>
+            <p>Needs the visit remembered without reading tiny prescriptions.</p>
+            <ul>
+              <li>Mic-first Ask</li>
+              <li>Approved guidance only</li>
+              <li>Large, calm UI</li>
+            </ul>
+          </div>
+        </article>
+        <article class="persona">
+          <div class="persona-photo"><img src="assets/ai/family.jpg" alt="Family caregiver" /></div>
+          <div class="persona-body">
+            <p class="persona-role">Care circle · 25–45</p>
+            <h3>Family</h3>
+            <p>Helps with reminders without permanently taking control.</p>
+            <ul>
+              <li>Revocable access</li>
+              <li>Shared reminder view</li>
+              <li>Clear sharing boundaries</li>
+            </ul>
+          </div>
+        </article>
+        <article class="persona">
+          <div class="persona-photo"><img src="assets/ai/doctor.jpg" alt="Doctor" /></div>
+          <div class="persona-body">
+            <p class="persona-role">Clinical gate · OPD</p>
+            <h3>Doctor</h3>
+            <p>Owns the truth of the plan before anything reaches the family.</p>
+            <ul>
+              <li>Full transcript</li>
+              <li>Edit + approve / reject</li>
+              <li>Uncertainty review</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="num">07</div>
+  </section>
+
+  <!-- 8 Dependencies -->
+  <section class="slide">
+    <div class="deps">
+      <div>
+        <p class="eyebrow">07 · What it depends on</p>
+        <h2 class="display">Trust rails first. Cloud later.</h2>
+      </div>
+      <div class="dep-grid">
+        <article class="dep crit"><span class="tag">Critical</span><h3>Consent + doctor gate</h3><p>No recording without agreement. No live advice without approval. This is the product.</p></article>
+        <article class="dep"><span class="tag">Core</span><h3>Consultation mic</h3><p>Browser Speech API for live capture + spoken Ask. Demo mode covers judging without a mic.</p></article>
+        <article class="dep"><span class="tag">Core</span><h3>Local-first app</h3><p>Next.js PWA with on-device state. Full patient → doctor → Ask journey works offline.</p></article>
+        <article class="dep opt"><span class="tag">Optional</span><h3>Groq LLM</h3><p>Improves extraction / answers when configured. App fails soft without a key.</p></article>
+        <article class="dep opt"><span class="tag">Optional</span><h3>Supabase</h3><p>Schema ready for cloud sync when a team wants shared persistence beyond the device.</p></article>
+        <article class="dep"><span class="tag">Ship</span><h3>Docker + GitHub</h3><p>Compose on port 3000. Public repo for judges. Vercel-ready for live previews.</p></article>
+      </div>
+    </div>
+    <div class="num">08</div>
+  </section>
+
+  <!-- 9 Launch + public access -->
+  <section class="slide">
+    <div class="launch">
+      <div>
+        <p class="eyebrow">08 · Launch plan</p>
+        <h2 class="display">Prove the mic-to-reminder loop, then pilot.</h2>
+        <div class="phases">
+          <article class="phase">
+            <p class="when">Now</p>
+            <h3>Hackathon ship</h3>
+            <ul>
+              <li>Live demo + public GitHub + Docker</li>
+              <li>EN / TA / HI demo consults</li>
+              <li>Record → approve → Ask path</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <p class="when">0–60 days</p>
+            <h3>Clinic pilots</h3>
+            <ul>
+              <li>2–3 OPD rooms</li>
+              <li>Tamil / Hindi households</li>
+              <li>Measure post-visit clarity</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <p class="when">60–120 days</p>
+            <h3>Harden</h3>
+            <ul>
+              <li>Speech edge cases</li>
+              <li>Optional cloud sync</li>
+              <li>Ask safety evals</li>
+            </ul>
+          </article>
+          <article class="phase dark">
+            <p class="when">120+ days</p>
+            <h3>Expand carefully</h3>
+            <ul>
+              <li>Hospital partners</li>
+              <li>More languages on demand</li>
+              <li>Keep doctor gate sacred</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <aside class="access">
+        <div>
+          <p class="eyebrow">Public access</p>
+          <h3>Open the product</h3>
+          <p>Judges and partners can clone, run, and walk the full offline demo without a database.</p>
+          <div class="access-links">
+            <div class="access-link">
+              <small>Live app</small>
+              <strong>https://veya-health-ai.vercel.app/</strong>
+            </div>
+            <div class="access-link">
+              <small>GitHub</small>
+              <strong>https://github.com/joabb-simson/Veya-Health</strong>
+            </div>
+            <div class="access-link">
+              <small>Local</small>
+              <strong>docker compose up → localhost:3000</strong>
+            </div>
+          </div>
+        </div>
+        <p class="access-note">Public live demo on Vercel · full offline path also runs from Docker on port 3000.</p>
+      </aside>
+    </div>
+    <div class="num">09</div>
+  </section>
+
+  <!-- 10 Close -->
+  <section class="slide close">
+    <div class="close-top">
+      <img src="assets/veya-logo.png" alt="Veya" />
+      <p class="eyebrow">09 · Closing</p>
+    </div>
+
+    <div class="close-grid">
+      <div class="close-copy">
+        <div>
+          <h2 class="display">Don’t invent care. Remember it.</h2>
+          <p class="lead">
+            Consent-first mic in the room. A transcript doctors can trust.
+            Approval that becomes reminders — and answers in the language of home.
+          </p>
+          <div class="close-promises">
+            <span>Consent before capture</span>
+            <span>Doctor before advice</span>
+            <span>Approved plan only</span>
+          </div>
+        </div>
+        <div class="close-journey">
+          <div class="close-step"><b>01</b><span>Mic captures the visit</span></div>
+          <div class="close-step"><b>02</b><span>Live transcript</span></div>
+          <div class="close-step"><b>03</b><span>Doctor approves</span></div>
+          <div class="close-step"><b>04</b><span>Remind &amp; Ask</span></div>
+        </div>
+      </div>
+
+      <aside class="close-aside">
+        <div class="close-visual">
+          <img src="assets/ai/mic-consult.jpg" alt="" />
+        </div>
+        <div class="close-links">
+          <div class="close-link">
+            <small>Live</small>
+            <strong>veya-health-ai.vercel.app</strong>
+          </div>
+          <div class="close-link">
+            <small>Repo</small>
+            <strong>github.com/joabb-simson/Veya-Health</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="close-bottom">
+      <span class="tagline">Veya Health · Pitch deck</span>
+      <span class="langs">English · தமிழ் · हिन्दी</span>
+      <span class="tagline">10</span>
+    </div>
+  </section>
+
+</body>
+</html>

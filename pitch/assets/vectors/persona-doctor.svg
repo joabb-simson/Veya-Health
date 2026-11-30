@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-label="Doctor">
+  <rect width="640" height="400" fill="#E8EEF8"/>
+  <circle cx="560" cy="70" r="65" fill="#D5DFF2"/>
+  <circle cx="50" cy="350" r="75" fill="#D8F5EF"/>
+  <!-- clipboard -->
+  <rect x="390" y="90" width="180" height="240" rx="18" fill="#fff" stroke="#07141F" stroke-width="5"/>
+  <rect x="445" y="78" width="70" height="24" rx="8" fill="#14B8A6"/>
+  <rect x="415" y="130" width="130" height="12" rx="4" fill="#D8F5EF"/>
+  <rect x="415" y="158" width="110" height="10" rx="4" fill="#E8EEF8"/>
+  <rect x="415" y="182" width="120" height="10" rx="4" fill="#E8EEF8"/>
+  <rect x="415" y="206" width="90" height="10" rx="4" fill="#E8EEF8"/>
+  <circle cx="520" cy="260" r="22" fill="#14B8A6"/>
+  <path d="M512 260l6 6 12-14" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- doctor -->
+  <circle cx="230" cy="140" r="48" fill="#E0B08F"/>
+  <path d="M180 195c12-36 88-36 100 0v20l-20 90c-4 14-16 24-30 24h-20c-14 0-26-10-30-24l-20-90v-20Z" fill="#fff" stroke="#07141F" stroke-width="5"/>
+  <!-- coat lapel + cross -->
+  <path d="M230 215v70" stroke="#14B8A6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M210 250h40" stroke="#14B8A6" stroke-width="8" stroke-linecap="round"/>
+  <!-- stethoscope -->
+  <path d="M175 230c-30 20-40 60-10 90" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="160" cy="325" r="14" stroke="#0F766E" stroke-width="6" fill="none"/>
+  <!-- hair -->
+  <path d="M185 125c10-42 90-42 100 0-24-16-76-16-100 0Z" fill="#3B2A22"/>
+</svg>

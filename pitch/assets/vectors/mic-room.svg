@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" fill="none" role="img" aria-label="Consultation microphone">
+  <rect width="640" height="720" fill="#0B2430"/>
+  <circle cx="520" cy="120" r="90" fill="#14B8A6" opacity=".12"/>
+  <circle cx="80" cy="600" r="110" fill="#EF7A4C" opacity=".1"/>
+  <!-- desk -->
+  <rect x="80" y="520" width="480" height="24" rx="8" fill="#14B8A6" opacity=".35"/>
+  <!-- mic stand -->
+  <rect x="312" y="360" width="16" height="160" rx="6" fill="#5EEAD4"/>
+  <ellipse cx="320" cy="520" rx="48" ry="12" fill="#5EEAD4" opacity=".4"/>
+  <!-- mic body -->
+  <rect x="275" y="210" width="90" height="160" rx="45" fill="#14B8A6"/>
+  <rect x="292" y="230" width="56" height="100" rx="28" fill="#0F766E"/>
+  <path d="M260 300c0 34 27 62 60 62s60-28 60-62" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round"/>
+  <!-- pulse rings -->
+  <circle cx="320" cy="290" r="120" stroke="#14B8A6" stroke-width="3" opacity=".35" stroke-dasharray="8 10"/>
+  <circle cx="320" cy="290" r="160" stroke="#14B8A6" stroke-width="2" opacity=".2" stroke-dasharray="6 12"/>
+  <!-- transcript cards -->
+  <rect x="70" y="120" width="170" height="70" rx="16" fill="#132536" stroke="#14B8A6" stroke-width="3"/>
+  <rect x="90" y="140" width="90" height="8" rx="3" fill="#5EEAD4"/>
+  <rect x="90" y="158" width="120" height="7" rx="3" fill="#fff" opacity=".25"/>
+  <rect x="90" y="172" width="100" height="7" rx="3" fill="#fff" opacity=".15"/>
+  <rect x="400" y="150" width="170" height="70" rx="16" fill="#132536" stroke="#FBBF24" stroke-width="3"/>
+  <rect x="420" y="170" width="70" height="8" rx="3" fill="#FBBF24"/>
+  <rect x="420" y="188" width="120" height="7" rx="3" fill="#fff" opacity=".25"/>
+  <rect x="420" y="202" width="100" height="7" rx="3" fill="#fff" opacity=".15"/>
+  <!-- LIVE pill -->
+  <rect x="260" y="80" width="120" height="34" rx="17" fill="#7F1D1D"/>
+  <circle cx="285" cy="97" r="6" fill="#EF4444"/>
+  <text x="300" y="103" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="800" fill="#FCA5A5" letter-spacing="1">LIVE</text>
+</svg>

@@ -200,7 +200,7 @@ export const useVeyaStore = create<AppState & Actions>()(
           language,
           consentGiven: true,
           doctorConsentConfirmed: true,
-          status: mode === "demo" ? "processing" : "recording",
+          status: "recording",
           mode,
           demoKey,
           transcript: [],
@@ -279,12 +279,15 @@ export const useVeyaStore = create<AppState & Actions>()(
         const consult = get().getActiveConsultation();
         if (!consult) return;
         const { transcript, carePlan } = materializeDemo(demoKey, consult.id);
+        // Keep live-revealed transcript if present; otherwise use the sample set
+        const keepTranscript =
+          consult.transcript.length > 0 ? consult.transcript : transcript;
         set((s) => ({
           consultations: s.consultations.map((c) =>
             c.id === consult.id
               ? {
                   ...c,
-                  transcript,
+                  transcript: keepTranscript,
                   status: "ready",
                   mode: "demo",
                   demoKey,
